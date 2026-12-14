@@ -1,11 +1,12 @@
 import { redirect } from 'next/navigation';
 
 interface SlugRedirectProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
-export default function SlugRedirectPage({ params }: SlugRedirectProps) {
-  redirect(`/dashboard/dsa/problem/${params.slug}`);
+export default async function SlugRedirectPage({ params }: SlugRedirectProps) {
+  const { slug } = await params;
+  redirect(`/dashboard/dsa/problem/${slug}`);
 }

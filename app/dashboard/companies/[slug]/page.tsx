@@ -14,9 +14,9 @@ import { CompanyHistory } from '@/components/companies/company-history';
 export const dynamic = 'force-dynamic';
 
 interface PageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export default async function CompanyDetailPage({ params }: PageProps) {
@@ -25,7 +25,8 @@ export default async function CompanyDetailPage({ params }: PageProps) {
     redirect('/auth/sign-in');
   }
 
-  const data = await getCompanyDetailData(params.slug, user.id);
+  const { slug } = await params;
+  const data = await getCompanyDetailData(slug, user.id);
   if (!data) {
     notFound();
   }

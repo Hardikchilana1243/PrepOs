@@ -493,9 +493,9 @@ export async function searchGlobalEntities(
       prisma.problem.findMany({
         where: {
           OR: [
-            { title: { contains: query } },
-            { slug: { contains: query } },
-            { topic: { title: { contains: query } } },
+            { title: { contains: query, mode: 'insensitive' } },
+            { slug: { contains: query, mode: 'insensitive' } },
+            { topic: { title: { contains: query, mode: 'insensitive' } } },
           ],
         },
         select: {
@@ -515,7 +515,10 @@ export async function searchGlobalEntities(
       // 2. DSA Topics & Modules
       prisma.topic.findMany({
         where: {
-          OR: [{ title: { contains: query } }, { slug: { contains: query } }],
+          OR: [
+            { title: { contains: query, mode: 'insensitive' } },
+            { slug: { contains: query, mode: 'insensitive' } },
+          ],
         },
         select: {
           id: true,
@@ -529,7 +532,10 @@ export async function searchGlobalEntities(
       // 3. Core CS Subjects
       prisma.coreCSSubject.findMany({
         where: {
-          OR: [{ title: { contains: query } }, { slug: { contains: query } }],
+          OR: [
+            { title: { contains: query, mode: 'insensitive' } },
+            { slug: { contains: query, mode: 'insensitive' } },
+          ],
         },
         select: {
           id: true,
@@ -543,8 +549,8 @@ export async function searchGlobalEntities(
       prisma.coreCSQuiz.findMany({
         where: {
           OR: [
-            { title: { contains: query } },
-            { subject: { title: { contains: query } } },
+            { title: { contains: query, mode: 'insensitive' } },
+            { subject: { title: { contains: query, mode: 'insensitive' } } },
           ],
         },
         select: {
@@ -559,7 +565,10 @@ export async function searchGlobalEntities(
       // 5. Target Companies
       prisma.company.findMany({
         where: {
-          OR: [{ name: { contains: query } }, { slug: { contains: query } }],
+          OR: [
+            { name: { contains: query, mode: 'insensitive' } },
+            { slug: { contains: query, mode: 'insensitive' } },
+          ],
         },
         select: {
           id: true,
@@ -573,9 +582,9 @@ export async function searchGlobalEntities(
       prisma.assessment.findMany({
         where: {
           OR: [
-            { title: { contains: query } },
-            { slug: { contains: query } },
-            { company: { name: { contains: query } } },
+            { title: { contains: query, mode: 'insensitive' } },
+            { slug: { contains: query, mode: 'insensitive' } },
+            { company: { name: { contains: query, mode: 'insensitive' } } },
           ],
         },
         select: {
@@ -595,8 +604,8 @@ export async function searchGlobalEntities(
           userId,
           problem: {
             OR: [
-              { title: { contains: query } },
-              { topic: { title: { contains: query } } },
+              { title: { contains: query, mode: 'insensitive' } },
+              { topic: { title: { contains: query, mode: 'insensitive' } } },
             ],
           },
         },

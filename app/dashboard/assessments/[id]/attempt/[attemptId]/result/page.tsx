@@ -15,10 +15,10 @@ export const metadata = {
 };
 
 interface PageProps {
-  params: {
+  params: Promise<{
     id: string;
     attemptId: string;
-  };
+  }>;
 }
 
 export default async function AssessmentResultPage({ params }: PageProps) {
@@ -27,8 +27,10 @@ export default async function AssessmentResultPage({ params }: PageProps) {
     redirect('/auth/sign-in');
   }
 
+  const { attemptId } = await params;
+
   const attempt = await prisma.assessmentAttempt.findUnique({
-    where: { id: params.attemptId },
+    where: { id: attemptId },
     select: { id: true, userId: true, status: true },
   });
 
@@ -38,12 +40,12 @@ export default async function AssessmentResultPage({ params }: PageProps) {
 
   // If attempt was submitted or expired but not yet evaluated, evaluate now
   if (attempt.status === 'SUBMITTED' || attempt.status === 'EXPIRED' || attempt.status === 'EVALUATING') {
-    await evaluateAssessmentAttempt(params.attemptId).catch(() => null);
+    await evaluateAssessmentAttempt(attemptId).catch(() => null);
   }
 
   let result;
   try {
-    result = await compileResultSummary(params.attemptId);
+    result = await compileResultSummary(attemptId);
   } catch (err) {
     notFound();
   }

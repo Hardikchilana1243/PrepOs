@@ -732,7 +732,16 @@ export async function getInterviewWorkspaceData(userId: string): Promise<Intervi
   // Add Practice completed events
   for (const pe of progressEvents) {
     if (pe.eventType === 'INTERVIEW_PRACTICE_COMPLETED') {
-      const meta = (typeof pe.metadata === 'object' && pe.metadata !== null) ? pe.metadata as any : {};
+      let meta: Record<string, any> = {};
+      if (typeof pe.metadata === 'string') {
+        try {
+          meta = JSON.parse(pe.metadata);
+        } catch {
+          meta = {};
+        }
+      } else if (typeof pe.metadata === 'object' && pe.metadata !== null) {
+        meta = pe.metadata as Record<string, any>;
+      }
       history.push({
         id: `hist-pe-${pe.id}`,
         type: 'PRACTICE_COMPLETED',

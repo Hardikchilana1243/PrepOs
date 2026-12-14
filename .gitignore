@@ -10,6 +10,13 @@
 /.next/
 /out/
 
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+prisma/dev.db
+prisma/dev.db-journal
 # production
 /build
 

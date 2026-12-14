@@ -574,7 +574,8 @@ export async function getNotificationCenterData(
   if (targetCompanies.length > 0) {
     let companySlug = 'amazon';
     try {
-      const meta = JSON.parse(targetCompanies[0].metadata as string);
+      const rawMeta = targetCompanies[0].metadata;
+      const meta = typeof rawMeta === 'string' ? JSON.parse(rawMeta) : (rawMeta as Record<string, any> | null);
       if (meta?.companySlug) companySlug = meta.companySlug;
     } catch {}
 

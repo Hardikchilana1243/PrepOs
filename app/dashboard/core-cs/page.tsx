@@ -7,15 +7,18 @@ import { CoreCSView } from '@/components/core-cs/core-cs-view';
 export const dynamic = 'force-dynamic';
 
 interface PageProps {
-  searchParams: {
+  searchParams: Promise<{
     quiz?: string;
     subject?: string;
     topic?: string;
-  };
+  }>;
 }
 
 export default async function CoreCSPage({ searchParams }: PageProps) {
-  const user = await getSessionUser();
+  const [user, resolvedSearchParams] = await Promise.all([
+    getSessionUser(),
+    searchParams,
+  ]);
 
   if (!user) {
     redirect('/auth/sign-in');
@@ -26,9 +29,9 @@ export default async function CoreCSPage({ searchParams }: PageProps) {
   return (
     <CoreCSView
       data={hubData}
-      initialQuizSlug={searchParams.quiz}
-      initialSubject={searchParams.subject}
-      initialTopic={searchParams.topic}
+      initialQuizSlug={resolvedSearchParams.quiz}
+      initialSubject={resolvedSearchParams.subject}
+      initialTopic={resolvedSearchParams.topic}
     />
   );
 }

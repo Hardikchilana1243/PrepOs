@@ -7,19 +7,19 @@ import { ProblemWorkspace } from '@/components/dsa/problem-workspace';
 export const dynamic = 'force-dynamic';
 
 interface ProblemPageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export default async function ProblemPage({ params }: ProblemPageProps) {
-  const user = await getSessionUser();
+  const [user, { slug }] = await Promise.all([getSessionUser(), params]);
 
   if (!user) {
     redirect('/auth/sign-in');
   }
 
-  const data = await getProblemDetailData(user.id, params.slug);
+  const data = await getProblemDetailData(user.id, slug);
 
   if (!data) {
     notFound();

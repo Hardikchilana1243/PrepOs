@@ -7,10 +7,10 @@ import { AssessmentWorkspace } from '@/components/assessments/assessment-workspa
 export const dynamic = 'force-dynamic';
 
 interface PageProps {
-  params: {
+  params: Promise<{
     id: string;
     attemptId: string;
-  };
+  }>;
 }
 
 export default async function AssessmentAttemptWorkspacePage({ params }: PageProps) {
@@ -19,16 +19,18 @@ export default async function AssessmentAttemptWorkspacePage({ params }: PagePro
     redirect('/auth/sign-in');
   }
 
+  const { id, attemptId } = await params;
+
   let workspaceData;
   try {
-    workspaceData = await getAssessmentWorkspaceData(user.id, params.attemptId);
+    workspaceData = await getAssessmentWorkspaceData(user.id, attemptId);
   } catch (err: any) {
     notFound();
   }
 
   // If already evaluated or submitted, redirect to result diagnostic
   if (workspaceData.status === 'EVALUATED' || workspaceData.status === 'SUBMITTED') {
-    redirect(`/dashboard/assessments/${params.id}/attempt/${params.attemptId}/result`);
+    redirect(`/dashboard/assessments/${id}/attempt/${attemptId}/result`);
   }
 
   return <AssessmentWorkspace initialData={workspaceData} />;

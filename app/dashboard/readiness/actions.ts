@@ -111,7 +111,8 @@ export async function regenerateDailyPlanAction() {
       userId: user.id,
       eventType: 'EXECUTION_PLAN_GENERATED',
       metadata: {
-        contains: `"date":"${todayIso}"`,
+        path: ["date"],
+        equals: todayIso,
       },
     },
   });

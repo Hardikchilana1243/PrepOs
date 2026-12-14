@@ -8,15 +8,16 @@ import { CompanyGrid } from '@/components/companies/company-grid';
 export const dynamic = 'force-dynamic';
 
 interface PageProps {
-  searchParams: {
+  searchParams: Promise<{
     company?: string;
-  };
+  }>;
 }
 
 export default async function CompaniesPage({ searchParams }: PageProps) {
+  const resolvedSearchParams = await searchParams;
   // If legacy query param ?company=slug is present, redirect to the focused workspace detail route
-  if (searchParams?.company) {
-    redirect(`/dashboard/companies/${searchParams.company}`);
+  if (resolvedSearchParams?.company) {
+    redirect(`/dashboard/companies/${resolvedSearchParams.company}`);
   }
 
   const user = await getSessionUser();

@@ -23,9 +23,9 @@ import { AssessmentStartButton } from '@/components/assessments/assessment-start
 export const dynamic = 'force-dynamic';
 
 interface PageProps {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 export default async function AssessmentOverviewPage({ params }: PageProps) {
@@ -34,7 +34,8 @@ export default async function AssessmentOverviewPage({ params }: PageProps) {
     redirect('/auth/sign-in');
   }
 
-  const overview = await getAssessmentOverview(params.id, user.id);
+  const { id } = await params;
+  const overview = await getAssessmentOverview(id, user.id);
   if (!overview) {
     notFound();
   }

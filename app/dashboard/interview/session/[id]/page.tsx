@@ -7,19 +7,19 @@ import { InterviewSession } from '@/components/interview/interview-session';
 export const dynamic = 'force-dynamic';
 
 interface InterviewSessionPageProps {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 export default async function InterviewSessionPage({ params }: InterviewSessionPageProps) {
-  const user = await getSessionUser();
+  const [user, { id }] = await Promise.all([getSessionUser(), params]);
 
   if (!user) {
     redirect('/auth/sign-in');
   }
 
-  const data = await getInterviewSessionData(user.id, params.id);
+  const data = await getInterviewSessionData(user.id, id);
 
   if (!data) {
     notFound();

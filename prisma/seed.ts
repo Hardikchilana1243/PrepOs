@@ -176,7 +176,9 @@ async function seedProblems(topicsMap: Map<string, string>) {
       continue;
     }
 
-    const hintsPayload = formatHints(prob.hints);
+    const hintsPayload = Array.isArray(prob.hints)
+      ? prob.hints
+      : JSON.parse(prob.hints || "[]");
 
     const problemRecord = await prisma.problem.upsert({
       where: { slug: prob.slug },

@@ -21,17 +21,17 @@ export const metadata: Metadata = {
 };
 
 interface PageProps {
-  params: {
+  params: Promise<{
     token: string;
-  };
+  }>;
 }
 
 export default async function PublicDossierVerificationPage({ params }: PageProps) {
-  const reqHeaders = headers();
+  const [{ token }, reqHeaders] = await Promise.all([params, headers()]);
   const ip = reqHeaders.get('x-forwarded-for') || reqHeaders.get('x-real-ip') || undefined;
   const userAgent = reqHeaders.get('user-agent') || undefined;
 
-  const result = await getPublicDossierVerification(params.token, {
+  const result = await getPublicDossierVerification(token, {
     ip,
     userAgent,
   });

@@ -1,13 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useActionState, useState } from 'react';
 import Link from 'next/link';
-import { useFormState } from 'react-dom';
 import { signInAction } from '../actions';
 import { LogIn, ArrowRight, ShieldCheck, AlertCircle, KeyRound } from 'lucide-react';
 
 export default function SignInPage() {
-  const [state, formAction] = useFormState(signInAction, null);
+  const [state, formAction, isPending] = useActionState(signInAction, null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
@@ -90,7 +89,8 @@ export default function SignInPage() {
 
           <button
             type="submit"
-            className="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-all shadow-sm flex items-center justify-center gap-2 mt-2"
+            disabled={isPending}
+            className="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-semibold text-sm transition-all shadow-sm flex items-center justify-center gap-2 mt-2"
           >
             <span>Sign In</span>
             <ArrowRight className="w-4 h-4" />

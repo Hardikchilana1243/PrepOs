@@ -12,33 +12,32 @@
     "prisma:generate": "prisma generate --schema=prisma/schema.prisma",
     "prisma:seed": "tsx prisma/seed.ts",
     "prisma:verify": "tsx prisma/verify-counts.ts",
+    "postinstall": "prisma generate",
     "db:push:local": "prisma db push --schema=prisma/schema.sqlite.prisma"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
-    "@prisma/client": "^5.10.2",
+    "@prisma/client": "5.22.0",
     "@types/bcryptjs": "^2.4.6",
     "autoprefixer": "^10.4.19",
     "bcryptjs": "^2.4.3",
     "clsx": "^2.1.1",
-    "lucide-react": "^0.344.0",
-    "next": "^14.2.24",
-    "postcss": "^8.4.38",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "lucide-react": "^1.91.0",
+    "next": "^16.5.1",
+    "postcss": "^8.5.35",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tailwind-merge": "^2.3.0",
     "tailwindcss": "^3.4.1"
   },
   "devDependencies": {
     "@types/node": "^20.11.24",
-    "@types/react": "^18.2.66",
-    "@types/react-dom": "^18.2.22",
-    "@vitejs/plugin-react": "^4.2.1",
-    "prisma": "^5.10.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "prisma": "5.22.0",
     "tsx": "^4.7.1",
-    "typescript": "^5.3.3",
-    "vite": "^5.1.6"
+    "typescript": "^5.3.3"
   }
 }

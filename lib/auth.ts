@@ -30,7 +30,7 @@ export async function createSession(userId: string): Promise<string> {
     },
   });
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE_NAME, sessionToken, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
@@ -44,7 +44,7 @@ export async function createSession(userId: string): Promise<string> {
 
 export const getSessionUser = cache(async () => {
   try {
-    const cookieStore = cookies();
+    const cookieStore = await cookies();
     const sessionToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
 
     if (!sessionToken) {
@@ -78,7 +78,7 @@ export const getSessionUser = cache(async () => {
 
 export async function destroySession(): Promise<void> {
   try {
-    const cookieStore = cookies();
+    const cookieStore = await cookies();
     const sessionToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
 
     if (sessionToken) {
@@ -88,7 +88,8 @@ export async function destroySession(): Promise<void> {
     }
 
     cookieStore.delete(SESSION_COOKIE_NAME);
-  } catch (error) {
+  } 
+  catch (error) {
     console.error('Error destroying session:', error);
   }
 }

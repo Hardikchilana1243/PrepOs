@@ -1,13 +1,12 @@
 'use client';
 
-import React from 'react';
+import React, { useActionState } from 'react';
 import Link from 'next/link';
-import { useFormState } from 'react-dom';
 import { signUpAction } from '../actions';
 import { UserPlus, ArrowRight, AlertCircle } from 'lucide-react';
 
 export default function SignUpPage() {
-  const [state, formAction] = useFormState(signUpAction, null);
+  const [state, formAction, isPending] = useActionState(signUpAction, null);
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col justify-center items-center px-4 py-12 selection:bg-blue-600 selection:text-white font-sans">
@@ -92,7 +91,8 @@ export default function SignUpPage() {
 
           <button
             type="submit"
-            className="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-all shadow-sm flex items-center justify-center gap-2 mt-2"
+            disabled={isPending}
+            className="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-semibold text-sm transition-all shadow-sm flex items-center justify-center gap-2 mt-2"
           >
             <span>Continue to Onboarding</span>
             <ArrowRight className="w-4 h-4" />
